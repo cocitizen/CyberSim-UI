@@ -127,6 +127,8 @@ logs a console warning).
 
 - Node.js (v22 recommended)
 - npm
+- [gitleaks](https://github.com/gitleaks/gitleaks), which the pre-commit hook
+  uses to scan staged changes for secrets
 
 ## Local Development
 
