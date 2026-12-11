@@ -1,6 +1,6 @@
 # CyberSim Backlog
 
-This is the single system-wide backlog for all CyberSim repositories. Component-specific documentation remains with its owning repository, but planned and potential work is collected here so cross-repository work has one authoritative home.
+This is the system-wide backlog for the public, reusable CyberSim system. Component-specific documentation remains with its owning repository. Deployment-specific operations and working plans are kept outside the public repositories under D-005.
 
 This file tracks bugs, rough edges, deployment follow-ups, documentation updates, and feature ideas that are worth preserving but not necessarily scheduled.
 
@@ -127,12 +127,11 @@ Ideas that improve the simulation experience for facilitators, participants, or 
 **Priority:** Medium  
 **Effort:** Medium  
 **Status:** Planned  
-**Plan:** [Scenario-defined game settings](plans/scenario-game-settings.md)  
 **Decision:** [D-004](decisions.md#d-004--scenarios-define-core-game-settings)
 
 `Projector.jsx` currently hardcodes `SUPPORT_WIN_THRESHOLD = 60` and `GAME_LENGTH_MS` (60 minutes; the countdown extends only if a scenario schedules events later than that). The `scenario` table has neither field, so every scenario shares the same stub values regardless of its actual design. Starting budget and starting support are already per-game options on the game-creation form, but their defaults are hardcoded in both the UI and the Backend rather than coming from the scenario.
 
-Per D-004, the scenario will define all four values. The plan has the cross-repository steps, acceptance checks, and open questions. The next action is deciding where designers enter the values.
+Per D-004, the scenario will define all four values. The next action is deciding where designers enter the values. The working plan is kept outside the public repositories.
 
 ### Example gameplay idea
 

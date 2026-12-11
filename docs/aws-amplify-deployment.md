@@ -8,6 +8,20 @@ applications directly from a Git repository.
 
 ## Overview
 
+### Isolated trial deployments
+
+Use a separate Amplify app for an isolated hosting trial, with an explicit test
+API URL and scenario. Keep its domain configuration, data and Backend origins
+separate from production. Build acceptance artifacts from clean, reviewed,
+committed source and record the exact source revision and build settings.
+
+A temporary verification build is not a release artifact. Uploads, live domain
+changes and traffic switches require separate review. Deployment-specific
+inventories, execution records and migration checklists are kept outside this
+repository.
+
+### Production Git-connected deployment
+
 Deployment flow:
 
 1.  Push code to GitHub
@@ -127,10 +141,7 @@ which can last up to a year for hashed assets. Redeploy afterwards (push to
 `main`, or `aws amplify start-job --job-type RELEASE`) so Amplify
 invalidates its cache.
 
-The production sites (`city`, `rodrum`, and `beta.cybersim.app`) are served
-by the Amplify app named `CyberSim-UI-v2`. The account also has
-similarly named apps (`CyberSim-UI`, `cybersim-lightsail-test`); confirm the
-app ID with `aws amplify list-domain-associations` before changing rules.
+Confirm the target Amplify app and its domain associations before changing rewrite rules.
 
 ## Deploy
 

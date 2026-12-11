@@ -209,13 +209,7 @@ build/
 
 This UI is a static React application.
 
-You have two AWS deployment options:
-
-- **Legacy:** S3 + CodePipeline  
-  `docs/legacy-aws-s3-deployment.md`
-
-- **Recommended:** AWS Amplify Hosting  
-  `docs/aws-amplify-deployment.md`
+For an AWS deployment, see the [AWS Amplify Hosting guide](docs/aws-amplify-deployment.md).
 
 In all deployment approaches, ensure:
 
