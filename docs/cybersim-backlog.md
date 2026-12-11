@@ -92,6 +92,40 @@ Possible checks:
 
 Create `scripts/deploy-eb.sh` to package the backend, create an EB application version, and deploy it to the selected EB environment.
 
+### Make scenario names and hostname changes easier to manage
+
+**Type:** Operations / frontend / Backend
+
+**Status:** Holding pen
+
+Changing a playable name currently touches hostname-derived scenario slugs,
+DNS/Amplify domains, exact Backend REST/Socket.IO origins and sometimes Airtable
+mappings/imported scenario identity. Make adding aliases and renaming sites less
+manual and less prone to configuration drift. Assess how to distinguish display
+names, public URLs and stored scenario identity while preserving existing game
+data and links. Prefer a small reviewed mapping/configuration and validation
+over introducing another management service. Preserve exact-origin checks,
+authorization and scenario isolation; a wildcard CORS policy is not the shortcut.
+
+Use the [scenario setup checklist](#keep-add-a-scenario-checklist-current) as the
+starting inventory. Propose the approach across UI/Backend before changing
+identity or release behavior; no hostname/slug/data migration is accepted here.
+
+### Update React and the frontend build toolchain
+
+**Type:** Maintenance / frontend
+
+**Status:** Backlog; owner deferred frontend upgrades while refreshing Backend
+
+**Next actor:** Frontend contributor and owner to prepare a separate plan
+
+UI still uses React 16 and Create React App 5. Plan a React update and maintained
+build-tool replacement, checking router/component/state/test compatibility.
+Preserve static Amplify hosting, public environment variables, scenario hostname
+selection and facilitator/player/projector behavior. A new rendering framework
+or TypeScript migration is not assumed. Validate browser workflows and an
+isolated Amplify build before any separately approved production release.
+
 ### Add Terraform documentation
 
 Document the Terraform-managed backend environment, what it creates, what it reuses, and how to safely destroy/recreate the test environment.

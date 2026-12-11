@@ -1,0 +1,28 @@
+[extend]
+useDefault = true
+
+# The default rules miss a password embedded in a connection URL. Placeholders
+# and low-entropy test values such as `user:pass@` are allowed.
+[[rules]]
+id = "url-embedded-credentials"
+description = "Password embedded in a connection URL (scheme://user:password@host)"
+regex = '''(?i)\b[a-z][a-z0-9+.-]{1,20}://[^\s:/@'"`<>]{1,64}:([^\s:/@'"`<>]{8,128})@[a-z0-9][a-z0-9.-]*'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["://"]
+
+[[rules.allowlists]]
+regexTarget = "secret"
+regexes = ['''(?i)(password|passwd|secret|changeme|placeholder|example|synthetic|redacted|replace_?me|x{4,})''']
+
+# Contributor home directories do not belong in shared docs or code; write
+# `/path/to/` or `$HOME` instead.
+[[rules]]
+id = "local-home-path"
+description = "Contributor-specific home directory path"
+regex = '''(?:/Users|/home)/[a-z][a-z0-9._-]{1,31}/'''
+keywords = ["/users/", "/home/"]
+
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''/(?:Users|home)/(?:user|username|name|me|you|example|runner|ubuntu|ec2-user|node|app|ssm-user)/''']

@@ -31,10 +31,11 @@
   },
   "husky": {
     "hooks": {
-      "pre-commit": "npm run lint"
+      "pre-commit": "npm run secrets && npm run lint"
     }
   },
   "scripts": {
+    "secrets": "gitleaks protect --staged --verbose",
     "copy_dotenv": "cp .env.example .env",
     "project:start": "npm i && npm run copy_dotenv && npm run start",
     "test:init": "npx playwright install",
