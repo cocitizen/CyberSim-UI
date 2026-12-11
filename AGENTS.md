@@ -1,6 +1,6 @@
 # CyberSim UI contributor map
 
-CyberSim spans four repositories. This repository is the default home for system-wide and ambiguously owned project knowledge.
+The public CyberSim project spans four repositories. This repository is the default home for system-wide and ambiguously owned project knowledge.
 
 | Repository | Primary authority |
 | --- | --- |
@@ -11,11 +11,13 @@ CyberSim spans four repositories. This repository is the default home for system
 
 For component-specific truth, use the owning repository. For cross-repository or ambiguously owned knowledge, start here. Link to authoritative information rather than copying it.
 
+This repository holds public, reusable knowledge: what another organization would need to understand, deploy and operate CyberSim (decision D-005 in `docs/decisions.md`). Working plans and records specific to one deployment are kept outside the public repositories; if your workspace includes them, follow their own instructions.
+
 ## Authoritative project knowledge
 
 - System overview: `README.md` and `docs/cybersim-architecture.md`
 - System decisions and consequential open questions: `docs/decisions.md`
-- Planned and potential work: `docs/cybersim-backlog.md`
+- Planned and potential work on the reusable system: `docs/cybersim-backlog.md`
 - Frontend deployment: `docs/aws-amplify-deployment.md`
 - Backend, scenario, and Airtable operations: the relevant documents in `CyberSim-Backend/docs/`
 
@@ -26,6 +28,7 @@ For component-specific truth, use the owning repository. For cross-repository or
 - If finishing: run proportionate checks, describe any checks not performed, and update durable documentation whose truth changed.
 - For cross-repository work, name companion branches or pull requests explicitly. Ask whether the change also alters a public claim, a decision another repository assumes, or a facilitation resource.
 - Do not commit secrets, `.env` files, generated builds, dependency directories, or private conversation/session state.
+- Use repository-relative paths or explicit `/path/to/` placeholders in documentation rather than contributors' personal filesystem paths.
 - Draft external communications for human review; do not send, publish, deploy, or otherwise communicate externally without explicit authorization.
 
 ## Durable knowledge and authority
@@ -37,7 +40,7 @@ Conversations and assistant context are temporary workspaces. Before pausing or 
 - Intended or follow-up work: update `docs/cybersim-backlog.md`.
 - Implementation and verification evidence: leave it in commits and the relevant pull request.
 
-Preserve conclusions, rationale, blockers, and next actions, not transcripts or routine intermediate reasoning. Verify remembered or assistant-supplied claims against repository or system evidence before making them authoritative.
+Preserve conclusions, rationale, blockers, and next actions, not transcripts or routine intermediate reasoning. Keep repository documentation focused on technical requirements, dated verification results and their limits. Omit personal circumstances, device inventories and conversational handoffs; retain necessary private execution records outside the repository. Verify remembered or assistant-supplied claims against repository or system evidence before making them authoritative.
 
 Agents may implement established direction and make reversible implementation choices. They may draft consequential decisions, changes to project direction, public claims, accepted risk, or release policy, but those require explicit human review before becoming accepted project state.
 

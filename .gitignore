@@ -28,6 +28,7 @@ yarn-error.log*
 # Dev, etc
 .claude
 .vscode
+*.code-workspace
 
 playwright-report
 test-results

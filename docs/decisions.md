@@ -50,7 +50,19 @@ Routine implementation choices belong in code and version history. Planned work 
 
 **Decision:** Each scenario defines all four values. The game-creation form pre-fills starting budget and starting support from the scenario and lets facilitators change them for an individual game. Game length cannot be changed per game, because events fire at fixed times. The win threshold also comes only from the scenario unless a need for per-game changes appears.
 
-**Consequences:** Hardcoded values are temporary stubs with defaults that preserve current behavior. Scenario import, saved scenario revisions, and the scenario API must carry the settings. How designers enter them is still open. See the [scenario-defined game settings plan](plans/scenario-game-settings.md).
+**Consequences:** Hardcoded values are temporary stubs with defaults that preserve current behavior. Scenario import, saved scenario revisions, and the scenario API must carry the settings. How designers enter them is still open. See the [product backlog item](cybersim-backlog.md#define-core-game-settings-per-scenario).
+
+### D-005 — Keep public repositories reusable
+
+**Status:** Accepted (2026-12-08)
+
+**Affected repositories:** All
+
+**Context:** CyberSim was originally developed for NDI, which is no longer involved; CoCitizen now maintains it. The public repositories should serve anyone who wants to run CyberSim, not only the deployment CoCitizen operates. Material specific to one deployment, such as live infrastructure identifiers, operator records and one-time migration procedures, does not help other adopters and should not be published.
+
+**Decision:** The public repositories are a reusable reference implementation. They contain what another organization would need to understand, deploy and operate CyberSim on its own infrastructure: application code, infrastructure code that takes environment-specific values as inputs, deployment guides written with placeholders or variables, architecture documentation, decisions that constrain the system, and its backlog. Configuration and operational records for a specific deployment are kept outside the public repositories, as are credentials.
+
+**Consequences:** Before adding a file or passage, ask whether another organization deploying CyberSim would need it; if not, it does not belong here. Hard-coded deployment values in scripts and infrastructure code are replaced with configuration. Deployment-specific runbooks, migration procedures and working plans are kept outside the public repositories; the public Lightsail guide should describe how to deploy and operate CyberSim across installations. Existing entries in this record and the backlog should be reviewed against the same test. D-002's single system backlog and decision record cover this public, reusable work. The durable outcomes of planning (code, documentation and decisions) still land here through pull requests.
 
 ## Open questions
 
