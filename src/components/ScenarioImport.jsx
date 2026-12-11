@@ -64,13 +64,36 @@ export default function ScenarioImport({ password }) {
     [errors],
   );
 
+  // Show a failed request's error. Schema problems come back flagged as
+  // validation errors; anything else, including no response at all, becomes
+  // a single message.
+  const showRequestError = useCallback((err, fallbackMessage) => {
+    const error = err?.response?.data;
+
+    if (error?.validation) {
+      setValidationError(error);
+    } else {
+      setErrors({
+        message: error?.message || error?.password || fallbackMessage,
+      });
+    }
+  }, []);
+
+  const startRequest = useCallback(() => {
+    setLoading(true);
+    setIsSuccess(false);
+    setIsValidated(false);
+    setErrors({});
+    setValidationError({});
+  }, []);
+
   const onSubmit = useCallback(
     async (ev) => {
-      try {
-        setLoading(true);
-        ev.preventDefault();
-        ev.stopPropagation();
+      ev.preventDefault();
+      ev.stopPropagation();
+      startRequest();
 
+      try {
         await axios.post(
           `${process.env.REACT_APP_API_URL}/admin/scenarios/import`,
           {
@@ -79,36 +102,23 @@ export default function ScenarioImport({ password }) {
           },
         );
 
-        setValidationError({});
-        setErrors({});
         setIsSuccess(true);
       } catch (err) {
-        const error = err?.response?.data;
-
-        if (error?.validation) {
-          setValidationError(error);
-          setErrors({});
-        } else {
-          if (error) {
-            setErrors(error);
-          }
-          setValidationError({});
-        }
-
-        setIsSuccess(false);
+        showRequestError(
+          err,
+          "Couldn't confirm the import. Check your connection, then reload this page to see whether the scenario was updated before trying again.",
+        );
       } finally {
         setLoading(false);
       }
     },
-    [state, password],
+    [state, password, startRequest, showRequestError],
   );
 
   const onValidate = useCallback(async () => {
-    try {
-      setLoading(true);
-      setIsSuccess(false);
-      setIsValidated(false);
+    startRequest();
 
+    try {
       const { data } = await axios.post(
         `${process.env.REACT_APP_API_URL}/admin/scenarios/validate`,
         {
@@ -117,28 +127,17 @@ export default function ScenarioImport({ password }) {
         },
       );
 
-      setValidationError({});
-      setErrors({});
       setValidateCounts(data?.counts || null);
       setIsValidated(true);
     } catch (err) {
-      const error = err?.response?.data;
-
-      if (error?.validation) {
-        setValidationError(error);
-        setErrors({});
-      } else {
-        if (error) {
-          setErrors(error);
-        }
-        setValidationError({});
-      }
-
-      setIsValidated(false);
+      showRequestError(
+        err,
+        "Couldn't reach the server to validate the scenario. Check your connection and try again.",
+      );
     } finally {
       setLoading(false);
     }
-  }, [state, password]);
+  }, [state, password, startRequest, showRequestError]);
 
   const noScenariosConfigured =
     !scenariosLoading && availableScenarios.length === 0;
@@ -167,7 +166,7 @@ export default function ScenarioImport({ password }) {
                 name="scenarioSlug"
                 value={state.scenarioSlug}
                 onChange={onChange}
-                disabled={scenariosLoading}
+                disabled={scenariosLoading || isLoading}
                 style={{ fontSize: '1.125rem' }}
               >
                 {availableScenarios.length > 1 && (
@@ -233,15 +232,21 @@ export default function ScenarioImport({ password }) {
           )}
 
           {isSuccess && (
-            <h3 className="text-success text-center">
-              Scenario successfully imported from Airtable
-            </h3>
+            <>
+              <h3 className="text-success text-center">
+                Scenario successfully imported from Airtable
+              </h3>
+              <p className="text-center text-muted">
+                Refresh any open tabs for this scenario to see the updated
+                content.
+              </p>
+            </>
           )}
 
           {isValidated && (
             <>
               <h3 className="text-success text-center">
-                Airtable schema is valid. No changes were made.
+                Validation passed. Select Import Scenario to apply the update.
               </h3>
               {validateCounts && (
                 <p className="text-center text-muted">
@@ -254,14 +259,15 @@ export default function ScenarioImport({ password }) {
             </>
           )}
 
-          {Boolean(validationError.errors?.length) && (
+          {(Boolean(validationError.errors?.length) ||
+            (validationError.validation && !validationError.errors)) && (
             <>
               <h3 className="text-danger text-center">
                 {validationError.message ??
                   'Unexpected error. Please contact system administrators with this information.'}
               </h3>
               <div>
-                {validationError.errors.map((error, index) => (
+                {(validationError.errors || []).map((error, index) => (
                   <Alert
                     key={index}
                     variant="danger"
